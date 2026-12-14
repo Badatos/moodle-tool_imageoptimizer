@@ -25,7 +25,7 @@
 defined('MOODLE_INTERNAL') || die();
 
 $string['course:disabled'] = 'Image optimization is currently switched off on this site. Your choice is kept and applies once it is switched on.';
-$string['course:intro'] = 'To save storage space and speed up page loading, large images of courses can be resized and recompressed automatically. Images that were already optimized are not restored when you opt out.';
+$string['course:intro'] = 'To save storage space and speed up page loading, large images of courses can be resized and recompressed automatically.<br>Images that were already optimized are not restored when you opt out.';
 $string['course:notallowed'] = 'The administrator did not allow courses to opt out of image optimization.';
 $string['course:optout'] = 'Do not optimize the images of this course';
 $string['course:optout_help'] = 'Tick this box if the original images must stay untouched, for example in a course about image formats.';

@@ -49,6 +49,13 @@ if ($hassiteconfig) {
         0
     ));
 
+    $settings->add(new admin_setting_configcheckbox(
+        'tool_imageoptimizer/allowcoursereport',
+        get_string('settings:allowcoursereport', 'tool_imageoptimizer'),
+        get_string('settings:allowcoursereport_desc', 'tool_imageoptimizer'),
+        1
+    ));
+
     $settings->add(new admin_setting_heading(
         'tool_imageoptimizer/selectionheading',
         get_string('settings:selectionheading', 'tool_imageoptimizer'),
@@ -67,6 +74,13 @@ if ($hassiteconfig) {
         'tool_imageoptimizer/excludedcomponents',
         get_string('settings:excludedcomponents', 'tool_imageoptimizer'),
         get_string('settings:excludedcomponents_desc', 'tool_imageoptimizer')
+    ));
+
+    $settings->add(new admin_setting_configcheckbox(
+        'tool_imageoptimizer/allowcourseoptout',
+        get_string('settings:allowcourseoptout', 'tool_imageoptimizer'),
+        get_string('settings:allowcourseoptout_desc', 'tool_imageoptimizer'),
+        1
     ));
 
     $settings->add(new admin_setting_heading(
@@ -111,19 +125,5 @@ if ($hassiteconfig) {
             'jpeg' => get_string('format:jpeg', 'tool_imageoptimizer'),
             'webp' => get_string('format:webp', 'tool_imageoptimizer'),
         ]
-    ));
-
-    $settings->add(new admin_setting_configcheckbox(
-        'tool_imageoptimizer/allowcourseoptout',
-        get_string('settings:allowcourseoptout', 'tool_imageoptimizer'),
-        get_string('settings:allowcourseoptout_desc', 'tool_imageoptimizer'),
-        1
-    ));
-
-    $settings->add(new admin_setting_configcheckbox(
-        'tool_imageoptimizer/allowcoursereport',
-        get_string('settings:allowcoursereport', 'tool_imageoptimizer'),
-        get_string('settings:allowcoursereport_desc', 'tool_imageoptimizer'),
-        1
     ));
 }
