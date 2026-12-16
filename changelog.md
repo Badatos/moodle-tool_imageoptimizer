@@ -2,6 +2,14 @@
 
 All notable changes to `tool_imageoptimizer` are documented here.
 
+## [1.5.1] - 2026-12-16
+
+### Changed
+
+- Lower the minimum supported Moodle version to 4.0 and declare support through 5.3.
+- Keep PHP 7.3 syntax compatibility for Moodle 4.0 environments and detect AVIF
+  support only when the running PHP version exposes its image type constant.
+
 ## [1.5.0] - 2026-12-15
 
 ### Added

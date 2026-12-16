@@ -1,5 +1,11 @@
 # Changes
 
+## v1.5.1
+
+- Compatibility with Moodle 4.0+ (supported through Moodle 5.3). PHP 7.3-compatible
+  syntax is retained for Moodle 4.0 environments; AVIF handling is enabled only
+  when the PHP runtime exposes the relevant image type.
+
 ## v1.5.0
 
 - **Check this before upgrading if your server has no PHP Imagick extension.** GD, the fallback,

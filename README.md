@@ -223,10 +223,12 @@ not be able to write WebP.
 
 ## Requirements
 
-- Moodle 5.0+ (`$plugin->requires = 2025041400`), supported up to 5.3
+- Moodle 4.0+ (`$plugin->requires = 2022041900`), supported up to 5.3
 - PHP's GD extension (always available in a standard Moodle install)
 - Imagick extension (optional, used automatically when present for better
   quality and broader format support)
+- AVIF input detection requires PHP 8.1+ (`IMAGETYPE_AVIF`); on older PHP
+  runtimes, AVIF source files are left untouched
 
 ## Privacy
 
