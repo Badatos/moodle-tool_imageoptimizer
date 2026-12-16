@@ -100,7 +100,9 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $this->create_tracked_file($user2, $context2);
 
         $contextlist = provider::get_contexts_for_userid($user1->id);
-        $contextids = array_map(fn($c) => $c->id, $contextlist->get_contexts());
+        $contextids = array_map(function ($context) {
+            return $context->id;
+        }, $contextlist->get_contexts());
 
         $this->assertContains($context1->id, $contextids);
         $this->assertNotContains($context2->id, $contextids);
@@ -212,7 +214,9 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $tracking->storedfile->delete();
         $this->assertFalse(get_file_storage()->get_file_by_hash($tracking->pathnamehash));
 
-        $contextids = array_map(fn($c) => $c->id, provider::get_contexts_for_userid($user1->id)->get_contexts());
+        $contextids = array_map(function ($context) {
+            return $context->id;
+        }, provider::get_contexts_for_userid($user1->id)->get_contexts());
         $this->assertContains($context->id, $contextids);
 
         $userlist = new userlist($context, 'tool_imageoptimizer');

@@ -97,7 +97,7 @@ class component_exclusion {
             $components[] = $name;
             $normalised = \core_component::normalize_componentname($name);
             $components[] = $normalised;
-            if (str_starts_with($normalised, 'core_')) {
+            if (strpos($normalised, 'core_') === 0) {
                 $components[] = substr($normalised, strlen('core_'));
             }
             array_push($components, ...(self::CORE_ALIASES[$normalised] ?? []));

@@ -261,7 +261,7 @@ final class process_images_test extends \advanced_testcase {
         $this->expectOutputRegex('/optimization suspended because Imagick is unavailable/');
         $task = new class extends process_images {
             /** @var bool simulated Imagick availability */
-            public bool $available = false;
+            public $available = false;
 
             /**
              * Return the simulated availability.
@@ -310,7 +310,7 @@ final class process_images_test extends \advanced_testcase {
         $this->expectOutputRegex('/failed to email the administrator/');
         $task = new class extends process_images {
             /** @var int number of delivery attempts */
-            public int $attempts = 0;
+            public $attempts = 0;
 
             /**
              * Simulate a missing extension.
@@ -379,9 +379,9 @@ final class process_images_test extends \advanced_testcase {
         ], $this->make_png(50, 50));
         $task = new class extends process_images {
             /** @var int Imagick encoder calls */
-            public int $imagickcalls = 0;
+            public $imagickcalls = 0;
             /** @var int GD encoder calls */
-            public int $gdcalls = 0;
+            public $gdcalls = 0;
 
             /**
              * Simulate an available extension.
@@ -851,6 +851,16 @@ final class process_images_test extends \advanced_testcase {
         ));
         $this->assertTrue(process_images::is_multi_frame('RIFF....WEBPVP8X....ANIM....', IMAGETYPE_WEBP));
         $this->assertFalse(process_images::is_multi_frame('RIFF....WEBPVP8 ....', IMAGETYPE_WEBP));
+    }
+
+    public function test_is_multi_frame_handles_optional_avif_image_type(): void {
+        if (!defined('IMAGETYPE_AVIF')) {
+            $this->assertFalse(process_images::is_multi_frame('unknown image data', 9999));
+            return;
+        }
+
+        $this->assertTrue(process_images::is_multi_frame('ftyp....avis', constant('IMAGETYPE_AVIF')));
+        $this->assertFalse(process_images::is_multi_frame('ftyp....avif', constant('IMAGETYPE_AVIF')));
     }
 
     public function test_execute_leaves_animated_gif_unchanged(): void {
@@ -1457,7 +1467,9 @@ final class process_images_test extends \advanced_testcase {
 
         $events = array_values(array_filter(
             $sink->get_events(),
-            fn($e) => $e instanceof \tool_imageoptimizer\event\course_optout_updated
+            function ($event) {
+                return $event instanceof \tool_imageoptimizer\event\course_optout_updated;
+            }
         ));
         $sink->close();
         $this->assertCount(2, $events);
@@ -1541,7 +1553,7 @@ final class process_images_test extends \advanced_testcase {
         ], $content);
         $task = new class extends process_images {
             /** @var int decoder calls */
-            public int $calls = 0;
+            public $calls = 0;
 
             /**
              * Count an Imagick attempt.

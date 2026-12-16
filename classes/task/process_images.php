@@ -66,14 +66,14 @@ class process_images extends \core\task\scheduled_task {
     const PRESERVED_PROFILES = ['icc', 'exif', 'iptc', 'xmp'];
 
     /** @var bool|null whether Imagick can write AVIF, once asked */
-    private static ?bool $imagickavif = null;
+    private static $imagickavif = null;
 
     /**
      * Sniffed image types (getimagesizefromstring() index 2) allowed to be
      * decoded, matching ALLOWED_MIMETYPES. A file whose stored mimetype is
      * allowed but whose bytes are something else is recorded and skipped.
      */
-    const ALLOWED_IMAGETYPES = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF, IMAGETYPE_WEBP, IMAGETYPE_AVIF];
+    const ALLOWED_IMAGETYPES = [IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_GIF, IMAGETYPE_WEBP];
 
     /**
      * Get the task name as shown in the scheduled tasks admin UI.
@@ -342,7 +342,7 @@ class process_images extends \core\task\scheduled_task {
         $imageinfo = @getimagesizefromstring($content);
         if (
             $imageinfo === false
-            || !in_array($imageinfo[2], self::ALLOWED_IMAGETYPES, true)
+            || !in_array($imageinfo[2], self::allowed_image_types(), true)
             || $imageinfo[0] < 1
             || $imageinfo[1] < 1
             || $imageinfo[0] * $imageinfo[1] > self::MAX_PIXELS
@@ -529,12 +529,27 @@ class process_images extends \core\task\scheduled_task {
             case IMAGETYPE_WEBP:
                 // Animated WebP carries an ANIM chunk.
                 return strpos($content, 'ANIM') !== false;
-            case IMAGETYPE_AVIF:
-                // Animated AVIF declares the 'avis' brand in its ftyp box.
-                return strpos(substr($content, 0, 64), 'avis') !== false;
             default:
+                // IMAGETYPE_AVIF was added in PHP 8.1; older PHP versions used
+                // with Moodle 4.0 must not evaluate an undefined constant.
+                if (defined('IMAGETYPE_AVIF') && $imagetype === constant('IMAGETYPE_AVIF')) {
+                    return strpos(substr($content, 0, 64), 'avis') !== false;
+                }
                 return false;
         }
+    }
+
+    /**
+     * Image types understood by the active PHP runtime.
+     *
+     * @return int[]
+     */
+    private static function allowed_image_types(): array {
+        $types = self::ALLOWED_IMAGETYPES;
+        if (defined('IMAGETYPE_AVIF')) {
+            $types[] = constant('IMAGETYPE_AVIF');
+        }
+        return $types;
     }
 
     /**
@@ -864,11 +879,11 @@ class process_images extends \core\task\scheduled_task {
     /**
      * Turn GD pixels the way an EXIF Orientation says the image is displayed.
      *
-     * @param \GdImage $image
+     * @param resource|\GdImage $image
      * @param int $orientation EXIF Orientation, 1-8
-     * @return \GdImage the upright image (the given one is destroyed if a new one was made)
+     * @return resource|\GdImage the upright image (the given one is destroyed if a new one was made)
      */
-    protected static function apply_orientation(\GdImage $image, int $orientation): \GdImage {
+    protected static function apply_orientation($image, int $orientation) {
         // Angles of imagerotate() are counter-clockwise. 5 and 7 are mirrored
         // rotations: turn first, then flip.
         $angles = [3 => 180, 5 => -90, 6 => -90, 7 => 90, 8 => 90];

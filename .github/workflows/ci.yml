@@ -45,6 +45,11 @@ jobs:
           - php: '8.2'
             moodle-branch: 'MOODLE_502_STABLE'
         include:
+          # Moodle 4.0 supports PHP 7.3-8.0; PHP 7.4 exercises the lowest
+          # supported Moodle branch and the plugin's legacy-runtime syntax.
+          - php: '7.4'
+            moodle-branch: 'MOODLE_400_STABLE'
+            database: mariadb
           # MOODLE_503_STABLE (Moodle 5.3): PHP 8.3-8.4, MariaDB 11.4+, PostgreSQL 17+,
           # per its environment.xml 5.3 block. Blocking like the other branches;
           # "MOODLE_503_STABLE" is not an original moodle-branch value, so each entry is a new job.

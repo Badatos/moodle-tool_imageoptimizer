@@ -325,7 +325,9 @@ final class report_test extends \advanced_testcase {
      * @return string[]
      */
     private function visible_names(array $rows): array {
-        return array_values(array_column(array_filter($rows, fn($row) => $row->visible), 'filename'));
+        return array_values(array_column(array_filter($rows, function ($row) {
+            return $row->visible;
+        }), 'filename'));
     }
 
     /**
@@ -335,7 +337,9 @@ final class report_test extends \advanced_testcase {
      * @return int
      */
     private function hidden_count(array $rows): int {
-        return count(array_filter($rows, fn($row) => !$row->visible));
+        return count(array_filter($rows, function ($row) {
+            return !$row->visible;
+        }));
     }
 
     public function test_course_report_limits_and_orders_lists_but_exports_all_reductions(): void {
